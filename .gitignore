@@ -1,0 +1,14 @@
+.aidlc/
+node_modules/
+out/
+.vscode-test/
+dist/
+build/
+*.log
+*.tmp
+*.bak
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo

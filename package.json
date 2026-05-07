@@ -1,0 +1,58 @@
+{
+  "name": "vscode-md-view",
+  "displayName": "VS Code Markdown View",
+  "description": "Markdown preview companion for AI-DLC and general Markdown authoring.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:vscode-md-view.openPreview"
+  ],
+  "main": "./out/extension/activate.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "vscode-md-view.openPreview",
+        "title": "Open Markdown Preview",
+        "category": "Markdown View"
+      }
+    ],
+    "configuration": {
+      "title": "Markdown View",
+      "properties": {
+        "vscodeMdView.autoOpenPreview": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the Markdown preview automatically when supported Markdown documents are handled."
+        },
+        "vscodeMdView.translation.enabledByDefault": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show the translation panel by default when translation support is available."
+        },
+        "vscodeMdView.translation.defaultTargetLanguage": {
+          "type": "string",
+          "default": "ko",
+          "description": "Default target language for translation features."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "npm run compile && node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-electron": "^2.5.2",
+    "typescript": "^5.8.3"
+  }
+}
