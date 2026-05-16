@@ -14,7 +14,7 @@
   "activationEvents": [
     "onCommand:vscode-md-view.openPreview"
   ],
-  "main": "./out/extension/activate.js",
+  "main": "./out/src/extension/activate.js",
   "contributes": {
     "commands": [
       {
