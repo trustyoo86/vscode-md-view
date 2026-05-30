@@ -1,3 +1,5 @@
+import type * as vscode from "vscode";
+
 export interface ExtensionConfig {
   autoOpenPreview: boolean;
   translationEnabledByDefault: boolean;
@@ -33,8 +35,15 @@ export interface TranslationResult {
   isMock: boolean;
 }
 
-export type ExtensionCommand = "vscode-md-view.openPreview";
+export type ExtensionCommand =
+  | "vscode-md-view.openPreview"
+  | "vscode-md-view.openPreviewToSide";
 
 export const COMMANDS = {
-  openPreview: "vscode-md-view.openPreview"
+  openPreview: "vscode-md-view.openPreview",
+  openPreviewToSide: "vscode-md-view.openPreviewToSide"
 } as const satisfies Record<string, ExtensionCommand>;
+
+export interface ExtensionApi {
+  getPreviewPanels(): readonly vscode.WebviewPanel[];
+}

@@ -12,7 +12,8 @@
     "Other"
   ],
   "activationEvents": [
-    "onCommand:vscode-md-view.openPreview"
+    "onCommand:vscode-md-view.openPreview",
+    "onCommand:vscode-md-view.openPreviewToSide"
   ],
   "main": "./out/src/extension/activate.js",
   "contributes": {
@@ -20,6 +21,11 @@
       {
         "command": "vscode-md-view.openPreview",
         "title": "Open Markdown Preview",
+        "category": "Markdown View"
+      },
+      {
+        "command": "vscode-md-view.openPreviewToSide",
+        "title": "Open Markdown Preview to the Side",
         "category": "Markdown View"
       }
     ],
@@ -50,9 +56,12 @@
     "test": "npm run compile && node ./out/test/runTest.js"
   },
   "devDependencies": {
+    "@types/mocha": "^10.0.7",
     "@types/node": "^20.19.0",
     "@types/vscode": "^1.90.0",
     "@vscode/test-electron": "^2.5.2",
+    "glob": "^10.4.5",
+    "mocha": "^10.7.0",
     "typescript": "^5.8.3"
   }
 }
